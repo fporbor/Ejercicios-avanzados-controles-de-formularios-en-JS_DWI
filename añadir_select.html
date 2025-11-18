@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Añade una opción al select</title>
+</head>
+<body>
+    <select id="genres">
+        <option value="rock">Rock</option>
+        <option value="blues" selected>Blues</option>
+    </select>
+    <script>
+        // 1. Mostrar el valor y el texto del option seleccionado
+        let select = document.getElementById("genres");
+        let opcion = select.options[genres.selectedIndex];
+        alert(opcion.value);
+
+        // 2. Añadir un option: <option value="classic">Classic</option>
+        let clasico = new Option("Classic", "classic");
+        genres.append(clasico);
+
+        // 3. Seleccionarlo
+        clasico.selected = true;
+
+    </script>
+</body>
+</html>

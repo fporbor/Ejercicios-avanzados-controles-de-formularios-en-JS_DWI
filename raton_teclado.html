@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Añade una opción al select</title>
+</head>
+<body>
+    <script>
+      // Crear el elemento "ratón" dinámicamente (sin editar HTML/CSS manualmente)
+      const mouse = document.createElement('pre');
+      mouse.id = 'mouse';
+      mouse.textContent = `
+ _   _
+(q\\_/p)
+ /. .\\
+=\\_t_/=   __
+ /   \\   (
+((   ))   )
+/\\) (/\  /
+\\  Y  /-'
+ nn^nn
+      `;
+
+      // Estilos básicos
+      mouse.style.display = 'inline-block';
+      mouse.style.cursor = 'pointer';
+      mouse.style.margin = '20px';
+      mouse.style.userSelect = 'none';
+
+      // Foco visual
+      mouse.onfocus = () => { mouse.style.outline = '1px dashed black'; };
+      mouse.onblur  = () => { mouse.style.outline = 'none'; };
+
+      // Permitir foco con teclado
+      mouse.tabIndex = 0;
+
+      // Al hacer clic: fijar posición y enfocar
+      mouse.onclick = function () {
+        const rect = this.getBoundingClientRect();
+        this.style.position = 'fixed';
+        this.style.left = rect.left + 'px';
+        this.style.top  = rect.top  + 'px';
+        this.focus();
+      };
+
+      // Movimiento con flechas
+      mouse.onkeydown = function (event) {
+        const step = 10;
+        const left = parseInt(this.style.left || 0, 10);
+        const top  = parseInt(this.style.top  || 0, 10);
+
+        switch (event.key) {
+          case 'ArrowLeft':
+            this.style.left = (left - step) + 'px';
+            break;
+          case 'ArrowRight':
+            this.style.left = (left + step) + 'px';
+            break;
+          case 'ArrowUp':
+            this.style.top = (top - step) + 'px';
+            break;
+          case 'ArrowDown':
+            this.style.top = (top + step) + 'px';
+            break;
+          default:
+            return;
+        }
+        event.preventDefault();
+      };
+
+      // Insertar en el documento
+      document.body.appendChild(mouse);
+    </script>
+</body>
+</html>
+

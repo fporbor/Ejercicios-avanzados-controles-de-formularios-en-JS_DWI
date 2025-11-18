@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Tabla editable</title>
+    <style>
+      table {
+        border-collapse: collapse;
+        margin: 20px;
+      }
+      td, th {
+        border: 1px solid #333;
+        padding: 10px;
+        text-align: center;
+        position: relative;
+      }
+      textarea {
+        width: 100%;
+        height: 100%;
+        box-sizing: border-box;
+        border: none;
+        resize: none;
+        font-family: inherit;
+        font-size: inherit;
+      }
+      .edit-controls {
+        margin-top: 5px;
+      }
+      .edit-controls button {
+        margin: 2px;
+      }
+      td.editing {
+        background: #eef;
+      }
+    </style>
+</head>
+<body>
+    
+ <p>Clica en una celda de la tabla para editarla. Presiona OK o CANCEL para finalizar.</p>
+
+  <table id="bagua-table">
+    <tr>
+      <th colspan="3"><em>Bagua</em> Chart: Direction, Element, Color, Meaning</th>
+    </tr>
+    <tr>
+      <td class="nw"><strong>Northwest</strong><br>Metal<br>Silver<br>Elders</td>
+      <td class="n"><strong>North</strong><br>Water<br>Blue<br>Change</td>
+      <td class="ne"><strong>Northeast</strong><br>Earth<br>Yellow<br>Direction</td>
+    </tr>
+    <tr>
+      <td class="w"><strong>West</strong><br>Metal<br>Gold<br>Youth</td>
+      <td class="c"><strong>Center</strong><br>All<br>Purple<br>Harmony</td>
+      <td class="e"><strong>East</strong><br>Wood<br>Blue<br>Future</td>
+    </tr>
+    <tr>
+      <td class="sw"><strong>Southwest</strong><br>Earth<br>Brown<br>Tranquility</td>
+      <td class="s"><strong>South</strong><br>Fire<br>Orange<br>Fame</td>
+      <td class="se"><strong>Southeast</strong><br>Wood<br>Green<br>Romance</td>
+    </tr>
+  </table>
+
+  <script>
+    const table = document.getElementById("bagua-table");
+    let editingTd = null; // estado: celda en edición
+
+    table.onclick = function(event) {
+    const target = event.target;
+
+    // Botón OK
+    if (target.closest(".editok")) {
+        finishEdit(true);
+        return;
+    }
+
+    // Botón CANCEL
+    if (target.closest(".editcancel")) {
+        finishEdit(false);
+        return;
+    }
+
+    // Clic en celda <td>
+    const td = target.closest("td");
+    if (!td) return; // no es celda
+    if (editingTd) return; // ya hay una celda en edición
+
+    makeEditable(td);
+    };
+
+    function makeEditable(td) {
+    editingTd = td;
+    td.classList.add("editing");
+    const originalHTML = td.innerHTML;
+
+    // Crear textarea con mismo contenido
+    const textarea = document.createElement("textarea");
+    textarea.value = originalHTML;
+    td.innerHTML = ""; // limpiar celda
+    td.appendChild(textarea);
+    textarea.focus();
+
+    // Insertar botones OK y CANCEL
+    td.insertAdjacentHTML("beforeend",
+        '<div class="edit-controls"><button class="editok">OK</button><button class="editcancel">CANCEL</button></div>'
+    );
+
+    // Guardar contenido original
+    td.dataset.original = originalHTML;
+    }
+
+    function finishEdit(save) {
+    if (!editingTd) return;
+
+    const textarea = editingTd.querySelector("textarea");
+
+    if (save) {
+        editingTd.innerHTML = textarea.value; // guardar cambios
+    } else {
+        editingTd.innerHTML = editingTd.dataset.original; // restaurar original
+    }
+
+    editingTd.classList.remove("editing");
+    editingTd = null; // liberar estado
+    }
+
+
+  </script>
+
+</body>
+</html>
